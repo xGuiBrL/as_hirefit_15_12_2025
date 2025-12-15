@@ -65,9 +65,6 @@ class SemanticSimilarityService {
     ],
   };
 
-  /// =========================
-  /// MÉTODO PRINCIPAL
-  /// =========================
   Future<double> calculateSimilarity(String cvText, String jobText) async {
     final normalizedCv = _normalizeText(cvText);
     final normalizedJob = _normalizeText(jobText);
@@ -99,9 +96,6 @@ class SemanticSimilarityService {
     }
   }
 
-  /// =========================
-  /// FALLBACK LOCAL (ROBUSTO)
-  /// =========================
   double _calculateFallbackSimilarity(String text1, String text2) {
     final words1 = _tokenize(text1);
     final words2 = _tokenize(text2);
@@ -122,9 +116,6 @@ class SemanticSimilarityService {
     return boosted.clamp(0.15, 1.0);
   }
 
-  /// =========================
-  /// NORMALIZACIÓN SEMÁNTICA
-  /// =========================
   String _normalizeText(String text) {
     if (text.isEmpty) return text;
 
@@ -145,9 +136,6 @@ class SemanticSimilarityService {
     return normalized;
   }
 
-  /// =========================
-  /// TOKENIZADOR LIMPIO
-  /// =========================
   Set<String> _tokenize(String text) {
     return text
         .toLowerCase()
